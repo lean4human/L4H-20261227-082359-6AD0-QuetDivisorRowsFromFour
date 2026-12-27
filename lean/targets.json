@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "64f619983524503a6dee4d897b02de98ae45ce3d88ff1397032f2828129bedbb",
-      "source": {
-        "revision": "1712d221ffc42177218b1ad5a82c655c50ba1525",
-        "path": "README.md",
-        "sha256": "53d8415d96c728d4e95bd2e59e1564c19fc5573c22ec03c5816fafdaf4eb2f81",
-        "authors": [
-          "Leroy Quet"
-        ],
-        "locator": "Leroy Quet, OEIS A120578, revision twenty one, lines five and six, the array definition and permutation question.",
-        "prior_credit": "Leroy Quet posed the question in OEIS A120578 in 2006. Ray Chandler extended the sequence. John Tyler Rascoe supplied a table of the first hundred rows."
-      },
       "reading": {
         "en": {
           "statement": "Start with a first row containing only $4$. To form each subsequent row, sum all entries in all earlier rows. List in increasing order every positive divisor of this sum that has not appeared in any earlier row. Read the rows in order, from left to right.\n\nIs the resulting sequence a permutation of the positive integers? Equivalently, does every integer $m\\ge 1$ occur in some row?",
@@ -35,7 +23,43 @@
           "title": "从 4 出发，Quet 的约数阵列能取遍正整数吗？",
           "value": "判断每个正整数是否都能整除某一次的累积总和，因而在阵列中出现。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "The first row contains four alone. The second contains one and two. From then on the total of the preceding rows exceeds every previous entry and is itself a new divisor. No row is empty and the input to the divisor function is always positive.",
+        "correspondence": {
+          "conclusion": "Every positive integer belongs to some cumulative set of entries.",
+          "correspondence": "The new row consists of the positive divisors of the previous total with all earlier entries removed. Union records the entries through the new row. Each entry occurs exactly once if it occurs at all, so summing a finite set counts every term correctly. Sorting within a row affects neither the next total nor membership. Each row is finite. Coverage of all positive integers is therefore equivalent to the original permutation question.",
+          "definitions": "The cumulative set at natural index zero contains the first row. At index n it contains all entries through row n plus one. Only positive integers are requested.",
+          "hypotheses": "Start with a first row containing only $4$. To form each subsequent row, sum all entries in all earlier rows. List in increasing order every positive divisor of this sum that has not appeared in any earlier row. Read the rows in order, from left to right.",
+          "reviewer": "site-review-gvWi3L_oA0ffZH1IWCXpgR0B8cAJLAJfuiwAWJcvc7k",
+          "scope": "The first row contains four alone. The second contains one and two. From then on the total of the preceding rows exceeds every previous entry and is itself a new divisor. No row is empty and the input to the divisor function is always positive.",
+          "source_statement": "Start with a first row containing only $4$. To form each subsequent row, sum all entries in all earlier rows. List in increasing order every positive divisor of this sum that has not appeared in any earlier row. Read the rows in order, from left to right.\n\nIs the resulting sequence a permutation of the positive integers? Equivalently, does every integer $m\\ge 1$ occur in some row?"
+        },
+        "dependencies": "Natural numbers, finite sums, positive divisors, set difference and union.",
+        "domains": "The cumulative set at natural index zero contains the first row. At index n it contains all entries through row n plus one. Only positive integers are requested.",
+        "evidence": {
+          "audit_sha256": "1d3dc392f68b4708669731986707acee572acb6bc25b6018cd94189f50e92c81",
+          "owner_pull_request": 1,
+          "proposal_sha256": "2c9e8e1fb603a85060a24c754e03551d7d25191790abd83423320996db03491f"
+        },
+        "nonvacuity": "The first six rows together have eight entries and sum to one hundred twenty. The seventh adds twelve divisors.",
+        "preparer": "site-publication-1712d221ffc42177218b1ad5a82c655c50ba1525",
+        "reviewer": "site-review-gvWi3L_oA0ffZH1IWCXpgR0B8cAJLAJfuiwAWJcvc7k",
+        "source_sha256": "53d8415d96c728d4e95bd2e59e1564c19fc5573c22ec03c5816fafdaf4eb2f81",
+        "target_digest": "64f619983524503a6dee4d897b02de98ae45ce3d88ff1397032f2828129bedbb"
+      },
+      "source": {
+        "authors": [
+          "Leroy Quet"
+        ],
+        "locator": "Leroy Quet, OEIS A120578, revision twenty one, lines five and six, the array definition and permutation question.",
+        "path": "README.md",
+        "prior_credit": "Leroy Quet posed the question in OEIS A120578 in 2006. Ray Chandler extended the sequence. John Tyler Rascoe supplied a table of the first hundred rows.",
+        "revision": "1712d221ffc42177218b1ad5a82c655c50ba1525",
+        "sha256": "53d8415d96c728d4e95bd2e59e1564c19fc5573c22ec03c5816fafdaf4eb2f81"
+      },
+      "state": "ready",
+      "target_digest": "64f619983524503a6dee4d897b02de98ae45ce3d88ff1397032f2828129bedbb"
     }
   }
 }

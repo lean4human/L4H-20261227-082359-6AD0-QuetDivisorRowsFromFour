@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "a(1)=4",
+      "id": "seed",
+      "lean_fragment": "0 => {4}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "sum of the terms in all previous rows",
+      "id": "total",
+      "lean_fragment": "∑ x ∈ s, x",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "the divisors",
+      "id": "divisors",
+      "lean_fragment": "(∑ x ∈ s, x).divisors",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "not occurring earlier in the sequence",
+      "id": "unused",
+      "lean_fragment": ".divisors \\ s",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "n-th row",
+      "id": "next",
+      "lean_fragment": "quetSeen n ∪ quetNewRow (quetSeen n)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "permutation of the positive integers",
+      "id": "permutation",
+      "lean_fragment": "∀ t : ℕ, 0 < t → ∃ n : ℕ, t ∈ quetSeen n",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-1712d221ffc42177218b1ad5a82c655c50ba1525",
+  "reading": {
+    "en": {
+      "contribution": "Determine whether each positive integer divides at least one cumulative total and therefore appears in the array.",
+      "credit": "Leroy Quet posed the question in OEIS A120578 in 2006. Ray Chandler extended the sequence. John Tyler Rascoe supplied a table of the first hundred rows.",
+      "motivation": "Three first appears in row seven. Thirty four is still missing after a hundred rows. Which numbers must eventually appear?",
+      "statement": "Start with a first row containing only $4$. To form each subsequent row, sum all entries in all earlier rows. List in increasing order every positive divisor of this sum that has not appeared in any earlier row. Read the rows in order, from left to right.\n\nIs the resulting sequence a permutation of the positive integers? Equivalently, does every integer $m\\ge 1$ occur in some row?",
+      "title": "Do Quet’s divisor rows starting with 4 contain every positive integer?"
+    },
+    "zh": {
+      "contribution": "判断每个正整数是否都能整除某一次的累积总和，因而在阵列中出现。",
+      "credit": "Leroy Quet 于 2006 年在 OEIS A120578 中提出这个问题。Ray Chandler 扩展了数列，John Tyler Rascoe 提供了前一百行的附表。",
+      "motivation": "三到第七行才出现，写完一百行还没见到三十四。是不是每个正整数最终都会出现？",
+      "statement": "第一行只写 $4$。此后每写一行，先把此前所有行里的数相加，再把这个总和的所有正因数中尚未出现过的数从小到大写成一行。每行从左到右，逐行读出这个数列。\n\n这个数列是正整数的一个排列吗？换言之，每个正整数 $m$ 都会在某一行出现吗？",
+      "title": "从 4 出发，Quet 的约数阵列能取遍正整数吗？"
+    }
+  },
+  "repository": "lean4human/L4H-20261227-082359-6AD0-QuetDivisorRowsFromFour",
+  "review_scope": {
+    "boundary_cases": "The first row contains four alone. The second contains one and two. From then on the total of the preceding rows exceeds every previous entry and is itself a new divisor. No row is empty and the input to the divisor function is always positive.",
+    "correspondence": {
+      "conclusion": "Every positive integer belongs to some cumulative set of entries.",
+      "correspondence": "The new row consists of the positive divisors of the previous total with all earlier entries removed. Union records the entries through the new row. Each entry occurs exactly once if it occurs at all, so summing a finite set counts every term correctly. Sorting within a row affects neither the next total nor membership. Each row is finite. Coverage of all positive integers is therefore equivalent to the original permutation question.",
+      "definitions": "The cumulative set at natural index zero contains the first row. At index n it contains all entries through row n plus one. Only positive integers are requested.",
+      "hypotheses": "Start with a first row containing only $4$. To form each subsequent row, sum all entries in all earlier rows. List in increasing order every positive divisor of this sum that has not appeared in any earlier row. Read the rows in order, from left to right.",
+      "reviewer": "site-review-gvWi3L_oA0ffZH1IWCXpgR0B8cAJLAJfuiwAWJcvc7k",
+      "scope": "The first row contains four alone. The second contains one and two. From then on the total of the preceding rows exceeds every previous entry and is itself a new divisor. No row is empty and the input to the divisor function is always positive.",
+      "source_statement": "Start with a first row containing only $4$. To form each subsequent row, sum all entries in all earlier rows. List in increasing order every positive divisor of this sum that has not appeared in any earlier row. Read the rows in order, from left to right.\n\nIs the resulting sequence a permutation of the positive integers? Equivalently, does every integer $m\\ge 1$ occur in some row?"
+    },
+    "dependencies": "Natural numbers, finite sums, positive divisors, set difference and union.",
+    "domains": "The cumulative set at natural index zero contains the first row. At index n it contains all entries through row n plus one. Only positive integers are requested.",
+    "nonvacuity": "The first six rows together have eight entries and sum to one hundred twenty. The seventh adds twelve divisors.",
+    "preparer": "site-publication-1712d221ffc42177218b1ad5a82c655c50ba1525",
+    "reviewer": "site-review-gvWi3L_oA0ffZH1IWCXpgR0B8cAJLAJfuiwAWJcvc7k",
+    "source_sha256": "53d8415d96c728d4e95bd2e59e1564c19fc5573c22ec03c5816fafdaf4eb2f81",
+    "target_digest": "64f619983524503a6dee4d897b02de98ae45ce3d88ff1397032f2828129bedbb"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Leroy Quet"
+    ],
+    "locator": "Leroy Quet, OEIS A120578, revision twenty one, lines five and six, the array definition and permutation question.",
+    "path": "README.md",
+    "prior_credit": "Leroy Quet posed the question in OEIS A120578 in 2006. Ray Chandler extended the sequence. John Tyler Rascoe supplied a table of the first hundred rows.",
+    "revision": "1712d221ffc42177218b1ad5a82c655c50ba1525",
+    "sha256": "53d8415d96c728d4e95bd2e59e1564c19fc5573c22ec03c5816fafdaf4eb2f81"
+  },
+  "source_digest": "53d8415d96c728d4e95bd2e59e1564c19fc5573c22ec03c5816fafdaf4eb2f81",
+  "sources": {
+    "README.md": {
+      "sha256": "53d8415d96c728d4e95bd2e59e1564c19fc5573c22ec03c5816fafdaf4eb2f81"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.NumberTheory.Divisors\n\nopen scoped BigOperators\n\ndef quetNewRow (s : Finset ℕ) : Finset ℕ :=\n  (∑ x ∈ s, x).divisors \\ s\n\ndef quetSeen : ℕ → Finset ℕ\n  | 0 => {4}\n  | n + 1 => quetSeen n ∪ quetNewRow (quetSeen n)\n\ndef wishpool_target_prop : Prop :=\n  ∀ t : ℕ, 0 < t → ∃ n : ℕ, t ∈ quetSeen n\n",
+    "state": "preparing",
+    "target_digest": "64f619983524503a6dee4d897b02de98ae45ce3d88ff1397032f2828129bedbb"
+  },
+  "target_id": "proposition"
+}
