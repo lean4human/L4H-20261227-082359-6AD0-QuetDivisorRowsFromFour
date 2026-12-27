@@ -9,5 +9,33 @@
   "harness_revision": "2013bfc6f06d0a547d796402183209880f496026",
   "repository": "lean4human/L4H-20261227-082359-6AD0-QuetDivisorRowsFromFour",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "64f619983524503a6dee4d897b02de98ae45ce3d88ff1397032f2828129bedbb",
+      "source": {
+        "revision": "1712d221ffc42177218b1ad5a82c655c50ba1525",
+        "path": "README.md",
+        "sha256": "53d8415d96c728d4e95bd2e59e1564c19fc5573c22ec03c5816fafdaf4eb2f81",
+        "authors": [
+          "Leroy Quet"
+        ],
+        "locator": "Leroy Quet, OEIS A120578, revision twenty one, lines five and six, the array definition and permutation question.",
+        "prior_credit": "Leroy Quet posed the question in OEIS A120578 in 2006. Ray Chandler extended the sequence. John Tyler Rascoe supplied a table of the first hundred rows."
+      },
+      "reading": {
+        "en": {
+          "statement": "Start with a first row containing only $4$. To form each subsequent row, sum all entries in all earlier rows. List in increasing order every positive divisor of this sum that has not appeared in any earlier row. Read the rows in order, from left to right.\n\nIs the resulting sequence a permutation of the positive integers? Equivalently, does every integer $m\\ge 1$ occur in some row?",
+          "title": "Do Quet’s divisor rows starting with 4 contain every positive integer?",
+          "value": "Determine whether each positive integer divides at least one cumulative total and therefore appears in the array."
+        },
+        "zh": {
+          "statement": "第一行只写 $4$。此后每写一行，先把此前所有行里的数相加，再把这个总和的所有正因数中尚未出现过的数从小到大写成一行。每行从左到右，逐行读出这个数列。\n\n这个数列是正整数的一个排列吗？换言之，每个正整数 $m$ 都会在某一行出现吗？",
+          "title": "从 4 出发，Quet 的约数阵列能取遍正整数吗？",
+          "value": "判断每个正整数是否都能整除某一次的累积总和，因而在阵列中出现。"
+        }
+      }
+    }
+  }
 }
