@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The first transition starts from the sum four and excludes four itself.",
+      "clause": "seed",
+      "conclusion": "All later states include the initial four through the union operation.",
+      "definitions": "The singleton containing four is exactly the first row of the paper.",
+      "dependencies": "Only natural numbers, finite singleton and the recursive state are required.",
+      "hypotheses": "Index zero in this recursive representation refers to the first source row.",
+      "nonvacuity": "The first new row contains one and two as recorded in the source.",
+      "quantifiers": "Every cumulative set starts with a fixed initial singleton at index zero.",
+      "scope_and_credit": "The seed is explicitly assigned on line five of the original entry.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Initially the sum is four, and it stays positive because that value is retained.",
+      "clause": "total",
+      "conclusion": "The resulting natural sum is the integer whose divisors are inspected.",
+      "definitions": "A sum over the finite set equals the preceding row totals added together.",
+      "dependencies": "Finite-set summation uses ordinary addition on the natural numbers.",
+      "hypotheses": "The previous rows are pairwise disjoint because new rows exclude all seen values.",
+      "nonvacuity": "After six rows the sum is one hundred twenty, as in the direct replay.",
+      "quantifiers": "All elements already seen contribute to the sum at each successor row.",
+      "scope_and_credit": "Line five states that every earlier row contributes to the total.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For a positive sum one and the sum itself are in the divisor set.",
+      "clause": "divisors",
+      "conclusion": "Every positive divisor is considered before earlier values are excluded.",
+      "definitions": "Mathlib divisors enumerates precisely the natural divisors in the positive interval.",
+      "dependencies": "The exact pinned Nat.divisors definition implements this stage.",
+      "hypotheses": "The running total is positive from the seed and its preservation.",
+      "nonvacuity": "Counting divisors of one hundred twenty gives sixteen, four of which were used.",
+      "quantifiers": "The new row checks every positive divisor of the running sum.",
+      "scope_and_credit": "The finite positive divisor interpretation agrees with the example on line fifteen.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first step excludes four but retains one and two from the divisors of four.",
+      "clause": "unused",
+      "conclusion": "The new row contains exactly the required previously unseen divisors.",
+      "definitions": "Finite-set difference retains elements absent from the prior cumulative set.",
+      "dependencies": "Set difference on finite sets of natural numbers gives the exact exclusion.",
+      "hypotheses": "No duplicate arises inside a divisor set or between any two rows.",
+      "nonvacuity": "At the seventh row, four already used divisors are removed from consideration.",
+      "quantifiers": "Every candidate divisor is screened against the entire preceding set.",
+      "scope_and_credit": "The source says the row consists of divisors not occurring earlier.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The initial singleton convention fixes the shift to source rows indexed from one.",
+      "clause": "next",
+      "conclusion": "Each new state preserves the old values and contains all of the newly generated row.",
+      "definitions": "The successor set is the union of the previous state and its new row.",
+      "dependencies": "Finite union and ordinary recursion on natural numbers suffice.",
+      "hypotheses": "The previous state records all earlier values and contains no duplicates by construction.",
+      "nonvacuity": "The first step has cumulative set consisting of one, two and four.",
+      "quantifiers": "For every natural row index there is a successor cumulative set.",
+      "scope_and_credit": "The recursive successor expresses the original row rule and Chandler's appended computation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero is excluded from the quantified domain and from any generated row.",
+      "clause": "permutation",
+      "conclusion": "Universal occurrence is therefore equivalent to being a permutation of the positive integers.",
+      "definitions": "Membership in the cumulative set is equivalent to occurrence in at least one row.",
+      "dependencies": "Only natural quantifiers and membership in the recursively determined finite set are needed.",
+      "hypotheses": "Distinctness and positivity follow from the divisor and set difference rules.",
+      "nonvacuity": "The independently checked first hundred rows contain many values but still omit thirty-four.",
+      "quantifiers": "Every positive natural number is required to appear by some finite row.",
+      "scope_and_credit": "The original permutation question occurs on line six and in the first archived revision.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "2c9e8e1fb603a85060a24c754e03551d7d25191790abd83423320996db03491f",
+  "repository": "lean4human/L4H-20261227-082359-6AD0-QuetDivisorRowsFromFour",
+  "reviewer_operation": "site-review-gvWi3L_oA0ffZH1IWCXpgR0B8cAJLAJfuiwAWJcvc7k",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "At each step the finite set of all earlier entries records the whole prefix. The rows are sets of divisors outside that prefix, hence never repeat a value. This justifies taking the sum over the set and makes row ordering irrelevant to coverage. Induction identifies the recursion with the source's rows starting with four. Every term is positive, and the target then asserts exactly the remaining surjectivity condition for a permutation.",
+  "source_digest": "53d8415d96c728d4e95bd2e59e1564c19fc5573c22ec03c5816fafdaf4eb2f81",
+  "target_id": "proposition"
+}
